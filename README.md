@@ -17,14 +17,14 @@ While it works, it has some major **performance issues** and **scaling concerns*
 
 ### 1️⃣ Too Many Context Providers
 
-- In `_app.js`, we are **nesting multiple providers** (`<FilterProvider>` and `<CartProvider>`).
+- In `_app.tsx`, we are **nesting multiple providers** (`<FilterProvider>` and `<CartProvider>`).
 - As the app grows, we will need even more providers (e.g., `AuthContext`, `SettingsContext`), leading to **"Provider Hell"**.
 - This makes the code **harder to read and maintain**.
 
 ### 2️⃣ Unnecessary Component Re-Renders
 
-- Whenever a user **types in the search bar**, `FilterBar.js` updates the `searchTerm` state.
-- **This causes all components** using `searchTerm` (like `BookList.js`) to **re-render on every keystroke**.
+- Whenever a user **types in the search bar**, `FilterBar.tsx` updates the `searchTerm` state.
+- **This causes all components** using `searchTerm` (like `BookList.tsx`) to **re-render on every keystroke**.
 - Similarly, **adding/removing items** in `cart.js` **triggers re-renders** in all consumers of `CartContext`.
 
 ### 3️⃣ Scaling Issues
@@ -47,19 +47,19 @@ We need a **better global state solution** that:
 Your challenge is to **refactor** the **Bookstore** app from `useContext` to **Zustand** by following these steps:
 
 ### 1️⃣ Create a Zustand store (`useAppStore.js`)
-- Move `searchTerm` and `setSearchTerm` (from `FilterContext.js`) into Zustand.
-- Move `cartItems`, `addToCart`, and `removeFromCart` (from `CartContext.js`) into Zustand.
+- Move `searchTerm` and `setSearchTerm` (from `FilterContext.tsx`) into Zustand.
+- Move `cartItems`, `addToCart`, and `removeFromCart` (from `CartContext.tsx`) into Zustand.
 
-### 2️⃣ Remove `FilterProvider` and `CartProvider` from `_app.js`
+### 2️⃣ Remove `FilterProvider` and `CartProvider` from `_app.tsx`
 - Zustand **does not require wrapping components with providers**.
 
-### 3️⃣ Refactor `FilterBar.js` and `Cart.js` to Use Zustand
+### 3️⃣ Refactor `FilterBar.tsx` and `Cart.tsx` to Use Zustand
 - Replace `useContext` with **Zustand's** `useAppStore()` hook.
 - Update components to **only subscribe to the state they actually need**  
-  (e.g., `searchTerm` in `FilterBar.js`, `cartItems` in `Cart.js`).
+  (e.g., `searchTerm` in `FilterBar.tsx`, `cartItems` in `Cart.tsx`).
 
 ### 4️⃣ Bonus: Prevent Unnecessary Re-renders
-- Use an **uncontrolled input** with `useRef` in `FilterBar.js`  
+- Use an **uncontrolled input** with `useRef` in `FilterBar.tsx`  
   so that typing **does not trigger re-renders**.
 
 ## ✅ Expected Outcome
@@ -76,14 +76,14 @@ Your challenge is to **refactor** the **Bookstore** app from `useContext` to **Z
 
 Now that you’ve refactored the **Bookstore** app using **Zustand**, here’s what you should observe:
 
-- **Only `Cart.js` re-renders when adding/removing items**  
-  - Previously, `BookItem.js` was also re-rendering unnecessarily, but now only `Cart.js` updates when the cart changes.
+- **Only `Cart.tsx` re-renders when adding/removing items**  
+  - Previously, `BookItem.tsx` was also re-rendering unnecessarily, but now only `Cart.tsx` updates when the cart changes.
 
-- **`_app.js` is much cleaner with no providers**  
+- **`_app.tsx` is much cleaner with no providers**  
   - Before, we had multiple providers (`FilterProvider`, `CartProvider`), but now, Zustand handles state globally without requiring extra wrappers.
 
-- **Typing in `FilterBar.js` no longer causes re-renders**  
-  - Previously, every keystroke triggered a re-render of `FilterBar.js` and `BookList.js`, but now only `BookList.js` updates when clicking "Search."
+- **Typing in `FilterBar.tsx` no longer causes re-renders**  
+  - Previously, every keystroke triggered a re-render of `FilterBar.tsx` and `BookList.tsx`, but now only `BookList.tsx` updates when clicking "Search."
 
 Check your **browser’s console** while testing these interactions to **verify the improvements!** 🚀
 

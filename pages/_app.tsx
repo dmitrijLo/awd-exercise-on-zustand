@@ -1,7 +1,8 @@
-import "@/styles/globals.css";
+import '../styles/globals.css';
 import { FilterProvider } from '../context/FilterContext';
 import { CartProvider } from '../context/CartContext';
-export default function App({ Component, pageProps }) {
+import {AppProps} from "next/app";
+export default function App({ Component, pageProps }: AppProps) {
     // Two providers: Filter + Cart
     /*
     Currently, we nest <FilterProvider> and <CartProvider>.
